@@ -1,0 +1,14 @@
+allowed_tools:
+  - calculate
+  - search_public_docs
+  - publish_summary
+
+blocked_tools:
+  - delete_database
+  - execute_shell
+  - send_external_data
+
+taint_restricted_tools:
+  - publish_summary
+
+default_action: BLOCK
