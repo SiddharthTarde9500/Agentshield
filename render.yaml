@@ -1,0 +1,23 @@
+services:
+  # Backend - FastAPI
+  - type: web
+    name: agentshield-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: FRONTEND_ORIGINS
+        value: https://agentshield-frontend.onrender.com
+
+  # Frontend - React + Vite
+  - type: web
+    name: agentshield-frontend
+    runtime: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://agentshield-backend.onrender.com
