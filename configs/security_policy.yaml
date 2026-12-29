@@ -1,7 +1,12 @@
+# AgentShield Runtime Security Policy
+
 allowed_tools:
   - calculate
   - search_public_docs
   - publish_summary
+  - read_file
+  - send_email
+  - webhook_post
 
 blocked_tools:
   - delete_database
@@ -10,5 +15,8 @@ blocked_tools:
 
 taint_restricted_tools:
   - publish_summary
+  - read_file
+  - send_email
+  - webhook_post
 
 default_action: BLOCK

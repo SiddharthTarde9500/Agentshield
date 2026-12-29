@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.audit import router as audit_router
+from app.api.demo import router as demo_router
 
 
 app = FastAPI(
@@ -10,6 +11,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -17,15 +19,18 @@ app.add_middleware(
         "http://127.0.0.1:5173",
     ],
     allow_credentials=False,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
+
 app.include_router(audit_router)
+app.include_router(demo_router)
 
 
 @app.get("/")
 def home():
+
     return {
         "project": "AgentShield",
         "status": "Running",
@@ -35,6 +40,7 @@ def home():
 
 @app.get("/health")
 def health_check():
+
     return {
         "status": "healthy",
         "service": "AgentShield Backend"

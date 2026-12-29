@@ -39,4 +39,4 @@ def test_taint_labels_are_recorded(tmp_path):
 
     events = get_security_events(db_path=db_path)
 
-    assert events[0]["taint_labels"] == '["UNTRUSTED_SOURCE"]'
+    assert events[0]["taint_labels"] == ["UNTRUSTED_SOURCE"]

@@ -5,12 +5,14 @@ import { formatRelativeTime } from '../../utils/format'
 
 const pageNames = {
   '/': 'Overview',
+  '/demo': 'Live attack simulator',
   '/monitoring': 'Live monitoring',
   '/incidents': 'Incident history',
   '/analytics': 'Threat analytics',
   '/provenance': 'Provenance explorer',
   '/audit': 'Audit logs',
   '/settings': 'Settings',
+  '/evaluation': 'Security evaluation',
 }
 
 export default function Topbar() {

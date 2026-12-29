@@ -1,10 +1,11 @@
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
 
 export default function AppLayout() {
+  const location = useLocation()
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-page={location.pathname}>
       <Sidebar />
       <div className="main-shell">
         <Topbar />
