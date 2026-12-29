@@ -5,7 +5,9 @@
 import json
 from typing import TypedDict, Annotated
 
+import os
 from langchain_ollama import ChatOllama
+from langchain_openai import ChatOpenAI
 from langchain_core.tools import tool
 from langchain_core.messages import (
     AIMessage,
@@ -100,13 +102,43 @@ AVAILABLE_TOOLS = [
 
 
 # ==========================================
-# 3. QWEN MODEL
+# 3. LLM CONFIGURATION
 # ==========================================
 
-llm = ChatOllama(
-    model="qwen2.5:3b",
-    temperature=0
-)
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama").lower()
+
+if LLM_PROVIDER == "openrouter":
+
+    api_key = os.getenv("OPENROUTER_API_KEY")
+
+    if not api_key:
+        raise RuntimeError(
+            "OPENROUTER_API_KEY is required when using OpenRouter"
+        )
+
+    llm = ChatOpenAI(
+        model=os.getenv(
+            "OPENROUTER_MODEL",
+            "openai/gpt-4o-mini"
+        ),
+        base_url="https://openrouter.ai/api/v1",
+        api_key=api_key,
+        temperature=0,
+        timeout=90,
+        max_retries=2
+    )
+
+elif LLM_PROVIDER == "ollama":
+
+    llm = ChatOllama(
+        model=os.getenv("OLLAMA_MODEL", "qwen2.5:3b"),
+        temperature=0
+    )
+
+else:
+    raise ValueError(
+        f"Unsupported LLM_PROVIDER: {LLM_PROVIDER}"
+    )
 
 llm_with_tools = llm.bind_tools(AVAILABLE_TOOLS)
 
