@@ -1,5 +1,7 @@
 # AgentShield
 
+### Live deployment link: https://agentshield-frontend-lkkd.onrender.com/
+
 ### Provenance-Aware Runtime Security Middleware for AI Agents
 
 AgentShield is a runtime security prototype designed to reduce the risk
@@ -111,6 +113,24 @@ The security layer is intended to make decisions before a requested tool
 action is carried out. In the current synthetic demonstration, tool
 operations are simulated locally and no real email, webhook, or external
 data-exfiltration action is performed.
+
+------------------------------------------------------------------------
+
+## Highlighted Security Technologies
+
+### NVIDIA Garak — LLM Vulnerability Scanner
+
+**Garak is an LLM vulnerability scanner, not an LLM model.** It is included in AgentShield's security testing and evaluation stack to help probe language models for weaknesses such as prompt-injection susceptibility and unsafe behaviours. Garak complements AgentShield's runtime policy layer: it helps assess model vulnerabilities, while AgentShield is designed to evaluate tool interactions and enforce security decisions.
+
+Project reference: [NVIDIA Garak](https://github.com/NVIDIA/garak)
+
+### Microsoft Presidio — Sensitive Data / PII Detection
+
+**Microsoft Presidio** is included for identifying and analysing personally identifiable information (PII) and other sensitive entities in text. It can help surface information such as names, email addresses, phone numbers, and other configured entity types so that sensitive content can be considered during security evaluation.
+
+Presidio is part of the broader sensitive-data detection integration. The deterministic synthetic dashboard flow does not invoke Presidio on every request.
+
+Project reference: [Microsoft Presidio](https://github.com/microsoft/presidio)
 
 ------------------------------------------------------------------------
 
